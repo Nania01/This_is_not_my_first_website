@@ -1,3 +1,15 @@
+<?php
+$id = $_GET['id'];
+
+$link = mysqli_connect('localhost', 'root', '1234', 'hack_site');
+
+$sql = "SELECT * FROM posts WHERE id=$id";
+$res = mysqli_query($link, $sql);
+
+$rows = mysqli_fetch_array($res);
+$title = $rows['title'];
+$content = $rows['content'];
+?>
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -10,12 +22,12 @@
 </head>
 <body>
     <div class="container d-flex justify-content-center align-items-center vh-100">
-        <div class="login-box p-5 rounded text-center">
-            <h1 class="mb-5" style="font-size: 3rem;">Login In!</h1>
+        <div class="col-12 p-5 rounded login-box" style="background-color: #212529; color: #fff;">
+            <h1 class="mb-4 text-center"><?php echo $title; ?></h1>
+            <p class="fs-5"><?php echo $content; ?></p>
             
-            <div class="d-flex justify-content-center gap-4">
-                <a href="/registration.html" class="btn btn-primary fs-5 text-decoration-underline" style="color: #000; padding: 10px 20px;">Registration</a>
-                <a href="/login.html" class="btn btn-primary fs-5 text-decoration-underline" style="color: #000; padding: 10px 20px;">Login</a>
+            <div class="text-center mt-4">
+                <a href="index.php" class="btn btn-primary">На главную</a>
             </div>
         </div>
     </div>

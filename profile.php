@@ -1,3 +1,36 @@
+<?php
+require_once('db.php');
+
+if (!isset($_COOKIE['User'])) {
+    header("Location: login.php");
+}
+
+$link = mysqli_connect('localhost', 'root', '1234', 'hack_site');
+
+if (isset($_POST['submit'])) {
+    $title = $_POST['postTitle'];
+    $main_text = $_POST['postContent'];
+
+    if (!$title || !$main_text) die("Заполните все поля");
+
+    $sql = "INSERT INTO posts (title, content) VALUES ('$title', '$main_text')";
+    
+    if (!mysqli_query($link, $sql)) die("Ошибка при сохранении поста");
+
+    if (!empty($_FILES["file"])) {
+        if (((@$_FILES["file"]["type"] == "image/gif") || (@$_FILES["file"]["type"] == "image/jpeg")
+        || (@$_FILES["file"]["type"] == "image/jpg") || (@$_FILES["file"]["type"] == "image/pjpeg")
+        || (@$_FILES["file"]["type"] == "image/x-png") || (@$_FILES["file"]["type"] == "image/png"))
+        && (@$_FILES["file"]["size"] < 10240000)) {
+            move_uploaded_file($_FILES["file"]["tmp_name"], "upload/" . $_FILES["file"]["name"]);
+            echo "Файл загружен в: " . "upload/" . $_FILES["file"]["name"];
+        } else {
+            echo "Ошибка при загрузке файла";
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,19 +44,21 @@
 <body>
     <nav class="navbar navbar-dark bg-dark p-3" style="border-bottom: 2px solid #3f3;">
         <div class="container-fluid">
-            <a href="#" class="navbar-brand d-flex align-items-center gap-3">
+            <a href="index.php" class="navbar-brand d-flex align-items-center gap-3">
                 <img src="logohack.webp" alt="логотип" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
                 <span style="color: #3f3; font-weight: bold;">History</span>
             </a>
+            <form action="logout.php" method="POST">
+                <button name="logout" class="btn btn-outline-danger">Logout</button>
+            </form>
         </div>
     </nav>
 
     <div class="container mt-5 mb-5">
         <div class="login-box p-4 rounded mx-auto" style="max-width: 800px;">
-            
             <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-4 mb-4">
                 <div class="text-start w-100">
-                    <p class="fs-5 m-0" style="color: #3f3;">Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes. But I warn you, if you don't tell me that this means war, if you still try to defend the infamies and horrors perpetrated by that Antichrist-I really believe he is Antichrist-I will have nothing more to do with you and you are no longer my friend, no longer my 'faithful slave,' as you call yourself! But how do you do? I see I have frightened you-sit down and tell me all the news.</p>
+                    <p class="fs-5 m-0" style="color: #3f3;">Привет, <?php echo $_COOKIE['User']; ?>! Здесь ты можешь делиться своими мыслями.</p>
                 </div>
                 <img src="hack1.webp" alt="фото" class="hacker-img rounded">
             </div>
